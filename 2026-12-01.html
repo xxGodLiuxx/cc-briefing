@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE DAILY SIGNAL — 2026.12.01 (火) · No.155</title>
+<meta name="author" content="JaH">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" sizes="32x32" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!--
+  THE DAILY SIGNAL : fixed magazine template (refined SF / Detroit: Become Human / CyberLife).
+  CSS and structure are fixed every day = one consistent brand. Only photos and content change per issue.
+  Placeholders filled by build_html.py: DATE_TITLE, NO, COVER_H1, COVER_DATE, COVER_LEAD, ALERT,
+  SOURCES, STATUS_DATE, COLO_LINE, plus the main-content marker just before the colophon.
+  Visibility first (min 16px, high contrast). Cover image = covers/(DATE)/cover.png.
+  NOTE: keep this comment free of curly-brace tokens and html-comment markers so string-replace never collides.
+-->
+<style>
+:root{
+  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Roboto Mono","Noto Sans Mono",monospace;
+  --bg:#070b10; --bg2:#0a1119; --paper:#0e1620; --paper2:#121d28;
+  --ink:#eaf2f8; --soft:#a8bac8; --muted:#6c8092; --line:#192937; --line2:#243748;
+  --ng:#3fc9e6; --ng2:#63d8f0; --warm:#e6a85a; --alert:#ff5e6c;
+  --fs-body:18px; --fs-small:16px; --fs-h3:23px; --fs-h2:31px; --lh:1.85;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; color:var(--ink); font-family:var(--sans); font-size:var(--fs-body); line-height:var(--lh);
+  background:
+    radial-gradient(1100px 540px at 82% -6%, rgba(63,201,230,.06), transparent 60%),
+    radial-gradient(820px 560px at 4% 8%, rgba(63,201,230,.035), transparent 55%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+a{color:var(--ng); text-decoration:none; border-bottom:1px solid rgba(63,201,230,.28);}
+a:hover{border-bottom-color:var(--ng);}
+img{display:block;}
+.cover{position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; background:var(--bg);}
+.cover .ph{position:absolute; inset:0; z-index:0;}
+.cover .ph img{width:100%; height:100%; object-fit:cover; opacity:.55; filter:saturate(1.02) contrast(1.03);}
+.cover .ph::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,11,16,.5) 0%, rgba(7,11,16,.25) 40%, rgba(7,11,16,.95) 100%);}
+.cover .ph.empty{background:radial-gradient(900px 620px at 50% 28%, #10202c, #070b10 72%);}
+.cover .frame{position:absolute; inset:22px; border:1px solid rgba(63,201,230,.16); z-index:2; pointer-events:none;}
+.cover .frame::before{content:""; position:absolute; top:-1px; left:-1px; width:46px; height:46px; border-top:2px solid var(--ng); border-left:2px solid var(--ng);}
+.cover .frame::after{content:""; position:absolute; bottom:-1px; right:-1px; width:46px; height:46px; border-bottom:2px solid var(--ng); border-right:2px solid var(--ng);}
+.cover .inner{position:relative; z-index:3; padding:0 6vw 12vh; max-width:1200px; margin:0 auto; width:100%;}
+.cover .flag{display:inline-flex; align-items:center; gap:11px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.32em; text-transform:uppercase; color:var(--ng); margin-bottom:26px;}
+.cover .flag::before{content:""; width:32px; height:2px; background:var(--ng); box-shadow:0 0 10px rgba(63,201,230,.6);}
+.cover h1{font-family:var(--serif); font-weight:600; font-size:clamp(40px,5.6vw,72px); line-height:1.18; margin:0; letter-spacing:.01em; max-width:15em; text-shadow:0 2px 34px rgba(0,0,0,.55);}
+.cover .date{margin-top:24px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.2em; color:var(--soft);}
+.cover .lead{margin-top:22px; max-width:33em; color:#d4e1ea; font-size:20px; line-height:1.82;}
+.statusbar{position:relative; z-index:3; max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:11px 28px;
+  border-top:2px solid var(--ng); border-bottom:1px solid var(--line); padding:13px 6vw; background:linear-gradient(180deg, rgba(63,201,230,.05), rgba(14,22,32,.5));}
+.statusbar .seg{font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.13em; color:var(--soft); white-space:nowrap;}
+.statusbar .seg b{color:var(--ink); font-weight:600;}
+.statusbar .seg .c{color:var(--ng);}
+.statusbar .dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--ng); box-shadow:0 0 8px rgba(63,201,230,.7); margin-right:9px; vertical-align:middle;}
+.statusbar .sep{width:1px; height:16px; background:var(--line2);}
+.wrap{max-width:1200px; margin:0 auto; padding:0 6vw;}
+.hero{display:grid; grid-template-columns:1.12fr 1fr; gap:40px; align-items:center; padding:76px 0 66px; border-bottom:1px solid var(--line);}
+.hero .art{aspect-ratio:4/3; overflow:hidden; border:1px solid var(--line2); background:var(--paper); position:relative;}
+.hero .art img{width:100%; height:100%; object-fit:cover;}
+.hero .art.empty{background:linear-gradient(135deg,#13242f,#0a141c);}
+.hero .art::before{content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--ng),transparent); z-index:1;}
+.hero .kick{font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.24em; text-transform:uppercase; color:var(--ng);}
+.hero h2{font-family:var(--serif); font-weight:600; font-size:clamp(27px,3.2vw,40px); line-height:1.34; margin:16px 0 0;}
+.hero p{color:var(--soft); font-size:19px; line-height:1.8; margin:18px 0 0;}
+.chapter{padding:62px 0 16px; border-bottom:1px solid var(--line);}
+.ch-head{display:flex; align-items:center; gap:18px;}
+.ch-no{font-family:var(--mono); font-weight:700; font-size:16px; letter-spacing:.04em; color:var(--ng);
+  width:42px; height:42px; border:1px solid var(--ng); border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none; box-shadow:0 0 14px rgba(63,201,230,.18) inset;}
+.ch-name{font-family:var(--serif); font-weight:600; font-size:32px; letter-spacing:.02em;}
+.ch-en{font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-left:auto;}
+.ch-bar{height:1px; background:linear-gradient(90deg, var(--ng), rgba(63,201,230,0) 60%); margin:20px 0 36px;}
+.article{display:grid; grid-template-columns:320px 1fr; gap:32px; padding:28px 0; border-bottom:1px dashed var(--line2);}
+.article:last-of-type{border-bottom:none;}
+.article .art{aspect-ratio:5/4; overflow:hidden; border:1px solid var(--line2); background:var(--paper); position:relative;}
+.article .art img{width:100%; height:100%; object-fit:cover;}
+.article .art.empty{background:linear-gradient(135deg,#12222d,#0a141c);}
+.article .art::before{content:""; position:absolute; top:0; left:0; width:34px; height:2px; background:var(--ng); z-index:1;}
+.article .txt .etag{display:inline-block; margin-bottom:11px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.16em; text-transform:uppercase; color:var(--ng);}
+.article .txt h3{font-family:var(--serif); font-weight:600; font-size:var(--fs-h3); line-height:1.5; margin:0 0 12px;}
+.article .txt .upd{display:inline-block; margin:0 0 12px; padding:3px 12px; border:1px solid rgba(230,168,90,.4); border-left:2px solid var(--warm);
+  font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.05em; color:var(--warm);
+  background:linear-gradient(90deg, rgba(230,168,90,.08), transparent);}
+.article .txt p{margin:0; color:var(--ink); opacity:.96;}
+.article .src{margin-top:13px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.04em; color:var(--muted);}
+.article .src a{color:var(--soft);}
+.pull{margin:24px 0 8px; padding:6px 0 6px 22px; border-left:2px solid var(--ng); background:linear-gradient(90deg, rgba(63,201,230,.05), transparent);}
+.pull .lbl{display:block; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.2em; text-transform:uppercase; color:var(--ng); margin-bottom:8px;}
+.pull p{margin:0; font-family:var(--serif); font-size:19px; line-height:1.72; color:#dbe6ee;}
+.closing{padding:76px 0; border-bottom:1px solid var(--line);}
+.closing .mk{font-family:var(--serif); font-size:26px; color:var(--ng); margin-bottom:22px; text-shadow:0 0 18px rgba(63,201,230,.3);}
+.closing p{max-width:36em; color:var(--soft); line-height:1.95; margin:0 0 16px;}
+.closing .night{font-family:var(--serif); font-size:21px; color:var(--ink); margin-top:24px;}
+.colophon{max-width:1200px; margin:0 auto; padding:34px 6vw 72px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.14em; color:var(--muted); line-height:2.3;}
+.colophon .c{color:var(--ng);}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr; gap:24px;}
+  .article{grid-template-columns:1fr; gap:16px;}
+  .article .art{aspect-ratio:16/9;}
+  .ch-en{display:none;}
+}
+/* ===== レイアウト変種: ベースデザイン(色/書体/部品)は統一、配置だけ号ごとに変える =====
+   build_html.py が日付から body class(lay-a/b/c/d)を選び、毎号レイアウトが変わる。 */
+body.lay-b .hero{grid-template-columns:1fr 1.12fr;}
+body.lay-b .hero>.art{order:2;}
+body.lay-b .article{grid-template-columns:1fr 320px;}
+body.lay-b .article>.art{order:2;}
+body.lay-b .article .art::before{left:auto; right:0;}
+body.lay-c .hero{grid-template-columns:1fr 1.2fr;}
+body.lay-c .hero>.art{order:2; aspect-ratio:16/9;}
+body.lay-c .article:nth-of-type(even){grid-template-columns:1fr 320px;}
+body.lay-c .article:nth-of-type(even)>.art{order:2;}
+body.lay-d .hero{grid-template-columns:1fr; gap:26px;}
+body.lay-d .hero>.art{aspect-ratio:21/9;}
+body.lay-d .article{grid-template-columns:1fr; gap:18px;}
+body.lay-d .article>.art{aspect-ratio:16/9;}
+body.lay-d .pull{border-left:none; border-top:2px solid var(--ng); padding:14px 0 0;}
+</style>
+</head>
+<body class="lay-b">
+
+<section class="cover">
+  <div class="ph empty"><img src="covers/2026-12-01/cover.png" alt="" onerror="this.style.display='none'"></div>
+  <div class="frame"></div>
+  <div class="inner">
+    <span class="flag">The Daily Signal</span>
+    <h1>8年の航海を経て水星へ<br>探査機BepiColombo、軌道投入に成功</h1>
+    <div class="date">DAILY INTELLIGENCE BRIEFING · NO.155 · 2026.12.01 (TUE)</div>
+    <p class="lead">欧州宇宙機関(ESA)と日本の宇宙航空研究開発機構(JAXA)は、水星探査機BepiColomboが11月21日の軌道投入噴射を経て、水星を回る安定した軌道に入ったことを確認したと発表した。前号で届けたソフトウェア不具合による噴射短縮は、周回の形を変えただけで計画全体には影響しないという。自由の章では、ヒトに埋め込まれた脳とコンピュータをつなぐ装置(BCI)が20年間にわたり性能をほぼ落とさず動き続けていたとするBrainGateコンソーシアムの研究成果を届ける。命の章では、SMAの新薬サラネルセンが3本のフェーズ3試験で対象を広げ始めたことと、別の仕組みを持つ新薬アディマネバートの小児治験を、基盤の章では、コンゴ民主共和国のエボラ流行死者が6,000人を超え史上2番目の規模に達した現実と、始まったワクチン治験を届ける。美の章では、中国南部の雨林に意外と長く生きていたホモ・エレクトス、『人類最古の証拠』タウング・チャイルドの年代が見直されたこと、そして人の脳をコンピュータ上に再現する『デジタル・ツイン』を巡る倫理の論点を辿る。</p>
+  </div>
+</section>
+
+<div class="statusbar">
+  <span class="seg"><span class="dot"></span>EDITION <b>No.155</b></span><span class="sep"></span>
+  <span class="seg">DATE <b>2026.12.01 TUE</b></span><span class="sep"></span>
+  <span class="seg">ALERT <b class="c">🟡注目</b></span><span class="sep"></span>
+  <span class="seg">SOURCES <b>16</b></span><span class="sep"></span>
+  <span class="seg">EDITOR <b class="c">JaH</b></span>
+</div>
+
+<div class="wrap">
+<section class="hero"><div class="art"><img src="covers/2026-12-01/hero.png" alt="" onerror="this.style.display='none'"></div><div><div class="kick">▍ 今日の一本 — Lead Story</div><h2>探査機BepiColombo、8年の航海を経て水星周回軌道へ — ソフトウェア不具合乗り越え安定飛行を確認</h2><p>欧州宇宙機関(ESA)は、水星探査機BepiColomboが日本時間11月22日3時24分(協定世界時11月21日18時24分)に水星周回軌道への投入(MOI)を達成し、安定した軌道にあると確認したと発表した(ESA公式更新・Space.com等が11月21日〜23日に報道)。2018年の打ち上げから8年に及ぶ飛行の末の最終局面で、前号(11/30号)で『成否未確認』として報じたソフトウェアの不具合は、主エンジンの噴射時間を計画の37分間より短くし、投入後の周回周期を計画の58時間から75時間に延ばす結果となったが、ESAはこれが9〜10日に予定される周回機『みお』(JAXA主導)とMPO(ESA主導、水星表面探査機)の分離や、2027年4月からの科学観測開始には影響しないとしている。噴射中、探査機は水星表面からわずか635kmの高度を通過していたといい、タイトな日程の中でソフトウェアを更新する時間がなかったため、エンジニアは別の手順で対応したという。MPOは2027年3月10日に最終的な極軌道へ到達する計画。詳しくは畏敬の章で。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">01</span><span class="ch-name">命</span><span class="ch-en">Life &middot; SMA &amp; Neuromuscular</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-01/01_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">01.1 · 新規</span><h3>SMA新薬サラネルセン、3本のフェーズ3試験が対象を拡大 — 発症前の乳児から15〜60歳の成人まで</h3><p>Biogenとパートナーのアイオニス・ファーマシューティカルズは、SMA治療薬候補サラネルセン(BIIB115)について、3本のフェーズ3試験で組み入れを進めていることを明らかにした。『STELLAR-1』は遺伝子診断でSMAと確定したものの症状が出ていない乳児(SMN2遺伝子のコピー数2〜3)を対象に米国で組み入れが進んでおり、『STELLAR-2』は既に遺伝子治療(オナセムノゲン・アベパルボベク)を受けた乳児を対象に、偽処置群と比較する設計で組み入れ開始が見込まれている。『SOLAR』は15〜60歳のSMA患者を対象に、世界約50施設で進める非盲検試験で、これまで小児中心だった治験の対象を成人まで広げる試みとなる。サラネルセンはアンチセンス核酸医薬で、既存のヌシネルセンやリスジプラムとは異なる作用点を持つという。登録状況や開始時期は臨床試験登録サイトの記載により幅があり、最新状況はClinicalTrials.govでの確認が必要(要確認)。</p><div class="src">SOURCE：<a href="https://www.curesma.org/?p=20180">Biogen/Ionis 臨床試験登録(ClinicalTrials.gov) / Cure SMA</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-01/01_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">01.2 · 新規</span><h3>argenx、筋肉そのものを元気にするSMA新薬『アディマネバート』の小児治験を欧州で開始</h3><p>ベルギーの製薬企業argenxは、SMA治療薬候補アディマネバート(ARGX-119)のフェーズ2治験『SPARKLE-2』について、欧州臨床試験情報システム(CTIS)に登録し開始の手続きを進めていることが臨床試験登録情報から確認できる。対象は歩行可能な5歳以上18歳未満の小児約60人で、既存のヌシネルセンやリスジプラムによる標準治療を受けているか、過去に遺伝子治療を受けた患者。神経と筋肉の接合部にあるMuSKというタンパク質を活性化させることで、既存薬とは異なる仕組みで筋力低下や易疲労性の改善を目指す。参加者は年齢に応じた高用量・低用量・プラセボのいずれかに無作為に割り振られる設計。試験の募集状況については、登録サイトとargenx自身の案内で表記が一致しない部分があり、現時点の進捗は要確認。</p><div class="src">SOURCE：<a href="https://clinicaltrials.argenx.com/sparkle">EU Clinical Trials Information System(CTIS 2025-523496-32-00) / argenx Clinical Trials</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>既存薬とは違う分子を、違う年齢層に、違う仕組みで届けようとする試みが同時に動いている。発症前の乳児から60歳の成人まで、SMA治療の対象は静かに広がり続けている。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">02</span><span class="ch-name">自由</span><span class="ch-en">Freedom &middot; BCI</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-01/02_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">02.1 · 新規</span><h3>脳に埋め込んだBCI、20年間使ってもほとんど性能が落ちなかった — BrainGateが長期データを初めて公表</h3><p>BCI研究コンソーシアムBrainGateの研究者(筆頭著者Nick V. Hahn氏ら)は、2004年から2019年にかけて14人の被験者に埋め込まれた脳内微小電極アレイ型BCIについて、20年間・2,319回の記録セッションにわたる長期データを分析した結果を11月26日、Nature Medicineに発表した(DOI: 10.1038/s41591-026-04530-3)。結論は『埋め込み型デバイスは長期間にわたり十分な解釈可能な伝送能力を保ち、性能の平均的な劣化はわずかだった』というもので、これまでBCIの臨床応用を検討する際に大きな不確実性だった『長く使い続けられるのか』という問いに、初めて20年規模のデータで答えを示した。BrainGateはマサチューセッツ総合病院・ブラウン大学・退役軍人病院(VA Providence)などが参加する多機関コンソーシアムで、スタンフォード大学のJaimie Henderson医師らも関わる。埋め込み型BCIが『実験室の中だけの技術』から『一生使える医療機器』になり得るかどうかを考える上で、重要な一歩となる。</p><div class="src">SOURCE：<a href="https://doi.org/10.1038/s41591-026-04530-3">Nature Medicine(2026-11-26) / News-Medical(2026-11-30)</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-01/02_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">02.2 · 新規</span><h3>声を出さずに『家電を操作する』BCI、ALS患者が実証 — 沈黙のうちに意図を読み取る新手法</h3><p>米国の研究チームは、筋萎縮性側索硬化症(ALS)の患者1人に慢性的に埋め込まれた脳表面電極(ECoG)を使い、声を出さずに『無音の発話意図』だけでスマートホーム機器を操作するBCIを開発したと、11月11日にCommunications Biologyで発表した。従来のスマート機器向けBCIは画面表示や音による合図を必要とすることが多く、利用者が自分のタイミングで、人に気づかれずに指示を出すことが難しかった。今回の手法は、ベータ波帯の『イベント関連脱同期』という脳活動の変化を検出することで、利用者が話したいと思った瞬間を自動的に見分け、14種類のコマンドを分類できるという。例えばテレビのアプリを開き、チャンネルを選ぶといった操作を、6種類の無音のナビゲーション・コマンドで行える。同じ研究グループは2023年にも、別のALS患者を対象に外部からの合図を必要としない自発的な音声コマンドのBCIを報告している。</p><div class="src">SOURCE：<a href="https://www.medrxiv.org/content/10.1101/2025.04.09.25325542.full.pdf">Communications Biology(2026-11-11)</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>20年使い続けても壊れない装置と、声を出さずに家電を動かす装置——どちらも、BCIが一回限りの実証実験から『日々の暮らしの道具』へ近づいていることを示している。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">03</span><span class="ch-name">基盤</span><span class="ch-en">Foundation &middot; Public Health</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-01/03_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">03.1 · 続報</span><h3>コンゴ民主共和国のエボラ流行、死者6,000人超え — 史上2番目の規模に、ワクチン治験も開始</h3><div class="upd">🔁 続報 — 11/29号(No.153)で報じた確定1万1,762例・死者5,775人から更新。史上2番目の規模という位置づけが新たに判明</div><p>コンゴ民主共和国(DRC)で続くエボラ(ブンディブジョ型)の流行は、11月30日前後の報道によれば確定例が約1万2,254〜1万2,366例、死者が6,025〜6,082人に達し、致死率はおよそ49%とされる(集計機関・締切日により数字に幅がある)。震源地であるイトゥリ州が依然として全体の3分の2以上を占めつつ、流行は8州69保健地区に拡大し、ウガンダの首都カンパラでも関連例が報告されている。WHOは、武装集団による攻撃が増え保健活動が妨げられる中、ウガンダ・南スーダン国境付近の対応チームに80人の保健従事者を追加派遣すると発表した。一方、ブンディブジョ型に対する承認済みのワクチン・治療法はこれまで存在しなかったが、この株を標的とする初めてのワクチン『ChAdOx1 BDBV』の有効性治験がDRC・ブニアで始まったと報じられている。この流行は、ブンディブジョ型として記録された中で最大規模であり、2014〜2016年の西アフリカ流行に次ぐ、記録上2番目に大きなエボラ流行になったとされる。米CDCは11月30日時点で、DRC渡航者の米国入国を一時的に制限する措置を続けているが、米国内での感染確定例はないとしている。</p><div class="src">SOURCE：<a href="https://www.cidrap.umn.edu/ebola/ebola-deaths-top-6000-dr-congo-vaccine-enters-new-phase-testing">CIDRAP(2026-11-30) / Euronews(2026-11-30) / CDC Ebola Situation Summary(2026-11-30)</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>死者が6,000人を超え、史上2番目の規模だと記録される一方、同じ週にこの型を標的とした初めてのワクチン治験が始まった。数字の重さと、前へ進もうとする動きが同時に存在している。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">04</span><span class="ch-name">畏敬</span><span class="ch-en">Wonder &middot; Cosmos &amp; Quantum</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-01/04_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">04.1 · 今日の一本</span><h3>BepiColombo、水星周回軌道への投入を確認 — ソフトウェア不具合は周回の形を変えただけと判明</h3><div class="upd">🔁 本号の今日の一本 — 11/30号(No.154)で『成否未確認』として報じた軌道投入噴射について、安定軌道への到達が確認された</div><p>詳しくはリード文を参照。ESAは、11月21日の軌道投入噴射で生じたソフトウェア不具合について、主エンジンの燃焼時間が計画の37分間より短縮されたものの、投入後の軌道周期が計画の58時間から75時間に延びただけで、水星捕捉そのものは成功したと確認した。噴射中、探査機は水星表面からわずか635kmの高度を飛行していたといい、綱渡りのような日程の中でソフトウェアの修正時間が取れなかったため、エンジニアは別の運用手順で対応したという。12月9〜10日に予定される周回機『みお』(JAXA)とMPO(ESA)の分離、2027年3月10日のMPOの最終極軌道到達、2027年4月からの科学観測開始というその後の計画には影響しないとしている。</p><div class="src">SOURCE：<a href="https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury">ESA BepiColombo Latest Updates(2026-11-21〜23) / Space.com / Technology.org</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-01/04_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">04.2 · 新規</span><h3>CERN、40年来の探索で超希少な素粒子崩壊の『証拠』を発見 — 『ゼプト宇宙』への最初の一歩</h3><p>欧州原子核研究機構(CERN)のLHCb実験チームは11月3日、中性B中間子が標準模型の予測ではおよそ100億回に1回しか起こらないとされる極めて希少な崩壊モードを示す証拠を観測したと発表した(arXivにプレプリントを投稿)。観測された信号の統計的有意性は3.2シグマで、物理学で『発見』と呼ぶために通常必要とされる5シグマには達していないため、確定した発見ではなく『証拠』の段階にとどまる。これまでの測定結果は標準模型の予測と一致しており、新しい物理法則の存在を示すものではないが、報道はこの成果を、これまで探られてきたよりもさらに小さな距離スケール『ゼプト宇宙』を覗く最初の手がかりと位置づけている。40年以上にわたる探索の末の結果だという。査読前の段階であることに留意が必要(要確認)。</p><div class="src">SOURCE：<a href="https://www.sci.news/physics/cern-ultra-rare-particle-decay-15171.html">arXiv preprint(2026-11-03) / Anadolu Agency / Sci.News</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>8年かけて辿り着いた軌道と、40年かけて追い続けた崩壊の証拠——どちらも、気の遠くなるような時間をかけて初めて答えに近づく、探求という仕事の手触りを伝えている。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">05</span><span class="ch-name">美</span><span class="ch-en">Beauty &middot; Human History &amp; Digital Minds</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-01/05_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">05.1 · 新規</span><h3>ホモ・エレクトス、中国南部の雨林で思いがけず長く生き延びていた — 歯の化石が語る20万年の上積み</h3><p>中国・広西チワン族自治区にあるバーシエン洞窟とナーシエン洞窟(両者は約15km離れている)から見つかった9本の歯の化石を分析した2本の姉妹論文が、11月18日にNatureに掲載された。うち8本はホモ・エレクトスのものと特定され、年代は32万4,000年前から18万4,000年前にまで及ぶ。これまでホモ・エレクトスは、この地域をはじめ世界の大半の場所でこの時期までに姿を消していたと考えられていたため、従来の想定より最大20万年以上長く生存していた可能性を示す発見となった。歯のエナメル質の分析からは、密林または半開放の雨林環境に暮らしていたことを示す痕跡が見つかり、通常ホモ・エレクトスと結び付けられる開けた草原・疎林のイメージとは異なる生態が浮かび上がった。残る9本目の歯はデニソワ人のものである可能性が指摘されており、もしそうであれば、この地域で異なる人類系統が同じ時期に共存していたことを示す手がかりになるとして、研究者はさらなる分析を続けているという。</p><div class="src">SOURCE：<a href="https://www.eurekalert.org/news-releases/1152246">Nature(2026-11-18) / National Geographic / IFLScience</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-01/05_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">05.2 · 新規</span><h3>『タウング・チャイルド』、実はもっと古かった — 100年来の化石の年代が300万年前へ見直される</h3><p>1924年に発見され『アフリカが人類発祥の地であることを示す最初の確かな証拠』とされてきた化石『タウング・チャイルド』について、新たな年代測定と既存の地磁気データを組み合わせた研究が、約296万年前から303万年前という、これまでより古い年代を示したと発表された(npj Palaeoecosystems掲載、archaeologymag.comが11月12日、Sci.Newsが11月9日に報道)。研究チームはさらに、歯や脳の発達パターンを分析した結果、これまでアウストラロピテクス・アフリカヌスとして一括りにされてきた成人の化石の一部が、実は別系統に属する可能性があると指摘し、同種として確実に結び付けられる化石はタウング・チャイルドのみだと論じている。花粉の化石分析からは、現在の南アフリカよりも湿潤で森林に富んだ環境だったことも示され、研究者たちはこの時代の人類系統の多様性を、気候変化に押し流された『一本の幹』ではなく『絡み合った茂み』として描いている。</p><div class="src">SOURCE：<a href="https://www.sci.news/othersciences/anthropology/taung-child-15185.html">npj Palaeoecosystems(2026-11) / Sci.News(2026-11-09) / Archaeology Magazine(2026-11-12)</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-01/05_3.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">05.3 · 新規</span><h3>脳の『デジタル・ツイン』はどこまで本人か — 測れる範囲が忠実さを決めるという新しい視点</h3><p>英ウォーリック大学の研究者Ruohan Zhang氏らがまとめたレビュー論文(9月発表)は、脳のデジタル・ツイン(個人の脳を計算モデル上に再現する試み)の忠実さを決めるのは、計算力の大きさではなく『生きている脳のどれだけの部分を測定し、検証し、時間をかけて更新し続けられるか』だと論じている。論文は、モデルを実際の脳と絶えず比較・補正する『閉ループ』型のシステムへ向かう道筋を描き、『測定に基づくエミュレーション尺度』という考え方を提案した。一方、米国立衛生研究所(NIH)の脳科学イニシアチブに設けられた神経倫理作業部会は、医療応用されるデジタル脳ツインについて、設計の透明性や検証可能性、再現性を確保し、臨床での説明責任を果たす必要があると指摘している。AI倫理の国際会議(AIES 2026)で発表された別の論文は、個人の思考パターンを模すAI(認知的ツイン)が、本人が実際には選ばなかった判断に本人を『コミット』させてしまう懸念などを挙げ、高リスクな用途への統治ルールを求めている。実用化はまだ線虫やハエといった小規模な神経系の全脳シミュレーションの段階にとどまり、人の脳規模での検証済みの再現例はまだ無い。</p><div class="src">SOURCE：<a href="https://warwick.ac.uk/fac/sci/wmg/news-and-events/news/wmg-academic-leads-digital-twin-brain-review/">University of Warwick Review(2026-09) / NIH BRAIN Neuroethics Working Group / AIES 2026</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>20万年長く生きたエレクトス、100年経って年代が見直されたタウング・チャイルド、そして脳をどこまで『測れば』本人の写しになるのかという問い——人類の過去も、作ろうとしている未来の写し身も、同じように『まだ分かっていないことの多さ』を抱えている。</p></div></section><section class="closing"><div class="mk">✦</div><p>火曜日の便り。探査機BepiColomboが8年の航海を経て水星周回軌道への投入を確認したことを届けた——前号で報じたソフトウェア不具合は、軌道の形を変えただけだった。自由の章では、BrainGateコンソーシアムが、脳に埋め込んだBCIが20年間ほとんど性能を落とさず動き続けていたとする研究成果と、声を出さずにスマートホーム機器を操作するALS患者の実証を取り上げた。命の章では、SMA新薬サラネルセンが3本のフェーズ3試験で発症前の乳児から成人まで対象を広げ始めたことと、別の仕組みを持つ新薬アディマネバートの小児治験を届けた。基盤の章では、コンゴ民主共和国のエボラ流行死者が6,000人を超え史上2番目の規模に達したことと、始まったワクチン治験を伝えた。畏敬の章では、CERNが40年来の探索で超希少な素粒子崩壊の証拠を見つけたことも届けた。美の章では、中国南部の雨林に意外と長く生きていたホモ・エレクトス、年代が見直されたタウング・チャイルド、そして脳の『デジタル・ツイン』を巡る倫理の論点を辿った。</p><p class="night">良い一日を。 — JaH</p></section>
+</div>
+
+<div class="colophon">
+  THE DAILY SIGNAL　·　DAILY INTELLIGENCE BRIEFING　·　No.155 · 2026.12.01 (火)<br>
+  EDITED BY <span class="c">JaH</span>　·　SOURCES PRIORITIZE PRIMARY / OFFICIAL　·　FIGURES AS OF PUBLICATION
+</div>
+
+</body>
+</html>
