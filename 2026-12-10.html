@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE DAILY SIGNAL — 2026.12.10 (木) · No.161</title>
+<meta name="author" content="JaH">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" sizes="32x32" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!--
+  THE DAILY SIGNAL : fixed magazine template (refined SF / Detroit: Become Human / CyberLife).
+  CSS and structure are fixed every day = one consistent brand. Only photos and content change per issue.
+  Placeholders filled by build_html.py: DATE_TITLE, NO, COVER_H1, COVER_DATE, COVER_LEAD, ALERT,
+  SOURCES, STATUS_DATE, COLO_LINE, plus the main-content marker just before the colophon.
+  Visibility first (min 16px, high contrast). Cover image = covers/(DATE)/cover.png.
+  NOTE: keep this comment free of curly-brace tokens and html-comment markers so string-replace never collides.
+-->
+<style>
+:root{
+  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Roboto Mono","Noto Sans Mono",monospace;
+  --bg:#070b10; --bg2:#0a1119; --paper:#0e1620; --paper2:#121d28;
+  --ink:#eaf2f8; --soft:#a8bac8; --muted:#6c8092; --line:#192937; --line2:#243748;
+  --ng:#3fc9e6; --ng2:#63d8f0; --warm:#e6a85a; --alert:#ff5e6c;
+  --fs-body:18px; --fs-small:16px; --fs-h3:23px; --fs-h2:31px; --lh:1.85;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; color:var(--ink); font-family:var(--sans); font-size:var(--fs-body); line-height:var(--lh);
+  background:
+    radial-gradient(1100px 540px at 82% -6%, rgba(63,201,230,.06), transparent 60%),
+    radial-gradient(820px 560px at 4% 8%, rgba(63,201,230,.035), transparent 55%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+a{color:var(--ng); text-decoration:none; border-bottom:1px solid rgba(63,201,230,.28);}
+a:hover{border-bottom-color:var(--ng);}
+img{display:block;}
+.cover{position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; background:var(--bg);}
+.cover .ph{position:absolute; inset:0; z-index:0;}
+.cover .ph img{width:100%; height:100%; object-fit:cover; opacity:.55; filter:saturate(1.02) contrast(1.03);}
+.cover .ph::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,11,16,.5) 0%, rgba(7,11,16,.25) 40%, rgba(7,11,16,.95) 100%);}
+.cover .ph.empty{background:radial-gradient(900px 620px at 50% 28%, #10202c, #070b10 72%);}
+.cover .frame{position:absolute; inset:22px; border:1px solid rgba(63,201,230,.16); z-index:2; pointer-events:none;}
+.cover .frame::before{content:""; position:absolute; top:-1px; left:-1px; width:46px; height:46px; border-top:2px solid var(--ng); border-left:2px solid var(--ng);}
+.cover .frame::after{content:""; position:absolute; bottom:-1px; right:-1px; width:46px; height:46px; border-bottom:2px solid var(--ng); border-right:2px solid var(--ng);}
+.cover .inner{position:relative; z-index:3; padding:0 6vw 12vh; max-width:1200px; margin:0 auto; width:100%;}
+.cover .flag{display:inline-flex; align-items:center; gap:11px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.32em; text-transform:uppercase; color:var(--ng); margin-bottom:26px;}
+.cover .flag::before{content:""; width:32px; height:2px; background:var(--ng); box-shadow:0 0 10px rgba(63,201,230,.6);}
+.cover h1{font-family:var(--serif); font-weight:600; font-size:clamp(40px,5.6vw,72px); line-height:1.18; margin:0; letter-spacing:.01em; max-width:15em; text-shadow:0 2px 34px rgba(0,0,0,.55);}
+.cover .date{margin-top:24px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.2em; color:var(--soft);}
+.cover .lead{margin-top:22px; max-width:33em; color:#d4e1ea; font-size:20px; line-height:1.82;}
+.statusbar{position:relative; z-index:3; max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:11px 28px;
+  border-top:2px solid var(--ng); border-bottom:1px solid var(--line); padding:13px 6vw; background:linear-gradient(180deg, rgba(63,201,230,.05), rgba(14,22,32,.5));}
+.statusbar .seg{font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.13em; color:var(--soft); white-space:nowrap;}
+.statusbar .seg b{color:var(--ink); font-weight:600;}
+.statusbar .seg .c{color:var(--ng);}
+.statusbar .dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--ng); box-shadow:0 0 8px rgba(63,201,230,.7); margin-right:9px; vertical-align:middle;}
+.statusbar .sep{width:1px; height:16px; background:var(--line2);}
+.wrap{max-width:1200px; margin:0 auto; padding:0 6vw;}
+.hero{display:grid; grid-template-columns:1.12fr 1fr; gap:40px; align-items:center; padding:76px 0 66px; border-bottom:1px solid var(--line);}
+.hero .art{aspect-ratio:4/3; overflow:hidden; border:1px solid var(--line2); background:var(--paper); position:relative;}
+.hero .art img{width:100%; height:100%; object-fit:cover;}
+.hero .art.empty{background:linear-gradient(135deg,#13242f,#0a141c);}
+.hero .art::before{content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--ng),transparent); z-index:1;}
+.hero .kick{font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.24em; text-transform:uppercase; color:var(--ng);}
+.hero h2{font-family:var(--serif); font-weight:600; font-size:clamp(27px,3.2vw,40px); line-height:1.34; margin:16px 0 0;}
+.hero p{color:var(--soft); font-size:19px; line-height:1.8; margin:18px 0 0;}
+.chapter{padding:62px 0 16px; border-bottom:1px solid var(--line);}
+.ch-head{display:flex; align-items:center; gap:18px;}
+.ch-no{font-family:var(--mono); font-weight:700; font-size:16px; letter-spacing:.04em; color:var(--ng);
+  width:42px; height:42px; border:1px solid var(--ng); border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none; box-shadow:0 0 14px rgba(63,201,230,.18) inset;}
+.ch-name{font-family:var(--serif); font-weight:600; font-size:32px; letter-spacing:.02em;}
+.ch-en{font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-left:auto;}
+.ch-bar{height:1px; background:linear-gradient(90deg, var(--ng), rgba(63,201,230,0) 60%); margin:20px 0 36px;}
+.article{display:grid; grid-template-columns:320px 1fr; gap:32px; padding:28px 0; border-bottom:1px dashed var(--line2);}
+.article:last-of-type{border-bottom:none;}
+.article .art{aspect-ratio:5/4; overflow:hidden; border:1px solid var(--line2); background:var(--paper); position:relative;}
+.article .art img{width:100%; height:100%; object-fit:cover;}
+.article .art.empty{background:linear-gradient(135deg,#12222d,#0a141c);}
+.article .art::before{content:""; position:absolute; top:0; left:0; width:34px; height:2px; background:var(--ng); z-index:1;}
+.article .txt .etag{display:inline-block; margin-bottom:11px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.16em; text-transform:uppercase; color:var(--ng);}
+.article .txt h3{font-family:var(--serif); font-weight:600; font-size:var(--fs-h3); line-height:1.5; margin:0 0 12px;}
+.article .txt .upd{display:inline-block; margin:0 0 12px; padding:3px 12px; border:1px solid rgba(230,168,90,.4); border-left:2px solid var(--warm);
+  font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.05em; color:var(--warm);
+  background:linear-gradient(90deg, rgba(230,168,90,.08), transparent);}
+.article .txt p{margin:0; color:var(--ink); opacity:.96;}
+.article .src{margin-top:13px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.04em; color:var(--muted);}
+.article .src a{color:var(--soft);}
+.pull{margin:24px 0 8px; padding:6px 0 6px 22px; border-left:2px solid var(--ng); background:linear-gradient(90deg, rgba(63,201,230,.05), transparent);}
+.pull .lbl{display:block; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.2em; text-transform:uppercase; color:var(--ng); margin-bottom:8px;}
+.pull p{margin:0; font-family:var(--serif); font-size:19px; line-height:1.72; color:#dbe6ee;}
+.closing{padding:76px 0; border-bottom:1px solid var(--line);}
+.closing .mk{font-family:var(--serif); font-size:26px; color:var(--ng); margin-bottom:22px; text-shadow:0 0 18px rgba(63,201,230,.3);}
+.closing p{max-width:36em; color:var(--soft); line-height:1.95; margin:0 0 16px;}
+.closing .night{font-family:var(--serif); font-size:21px; color:var(--ink); margin-top:24px;}
+.colophon{max-width:1200px; margin:0 auto; padding:34px 6vw 72px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.14em; color:var(--muted); line-height:2.3;}
+.colophon .c{color:var(--ng);}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr; gap:24px;}
+  .article{grid-template-columns:1fr; gap:16px;}
+  .article .art{aspect-ratio:16/9;}
+  .ch-en{display:none;}
+}
+/* ===== レイアウト変種: ベースデザイン(色/書体/部品)は統一、配置だけ号ごとに変える =====
+   build_html.py が日付から body class(lay-a/b/c/d)を選び、毎号レイアウトが変わる。 */
+body.lay-b .hero{grid-template-columns:1fr 1.12fr;}
+body.lay-b .hero>.art{order:2;}
+body.lay-b .article{grid-template-columns:1fr 320px;}
+body.lay-b .article>.art{order:2;}
+body.lay-b .article .art::before{left:auto; right:0;}
+body.lay-c .hero{grid-template-columns:1fr 1.2fr;}
+body.lay-c .hero>.art{order:2; aspect-ratio:16/9;}
+body.lay-c .article:nth-of-type(even){grid-template-columns:1fr 320px;}
+body.lay-c .article:nth-of-type(even)>.art{order:2;}
+body.lay-d .hero{grid-template-columns:1fr; gap:26px;}
+body.lay-d .hero>.art{aspect-ratio:21/9;}
+body.lay-d .article{grid-template-columns:1fr; gap:18px;}
+body.lay-d .article>.art{aspect-ratio:16/9;}
+body.lay-d .pull{border-left:none; border-top:2px solid var(--ng); padding:14px 0 0;}
+</style>
+</head>
+<body class="lay-c">
+
+<section class="cover">
+  <div class="ph empty"><img src="covers/2026-12-10/cover.png" alt="" onerror="this.style.display='none'"></div>
+  <div class="frame"></div>
+  <div class="inner">
+    <span class="flag">The Daily Signal</span>
+    <h1>技術者の手を離れた腕と<br>静かに終わる流行のしらせ</h1>
+    <div class="date">DAILY INTELLIGENCE BRIEFING · NO.161 · 2026.12.10 (THU)</div>
+    <p class="lead">Neuralinkは、脳に植え込んだ装置で動かすロボットアームを、同社の技術者の立ち会いなしで日常的に使える段階に進めたと発表した。命の章では、スピンラザ承認10年の節目と成人SMA診療の負担増を、自由の章では、Neuralinkのロボットアームと発話BCIの新会社Kaonの大型資金調達、ICU患者の『隠れた意識』を探る研究を、基盤の章では、ナイジェリアのエボラ終息宣言とソマリアのコレラ急増を、畏敬の章では、水星探査機BepiColomboの分離と銀河地図Gaia DR4、中国の量子精密測定を、美の章では、脳のデジタルツインと全脳エミュレーションの物差し、AIの内省研究をめぐる議論を届ける。</p>
+  </div>
+</section>
+
+<div class="statusbar">
+  <span class="seg"><span class="dot"></span>EDITION <b>No.161</b></span><span class="sep"></span>
+  <span class="seg">DATE <b>2026.12.10 THU</b></span><span class="sep"></span>
+  <span class="seg">ALERT <b class="c">🟡注目</b></span><span class="sep"></span>
+  <span class="seg">SOURCES <b>32</b></span><span class="sep"></span>
+  <span class="seg">EDITOR <b class="c">JaH</b></span>
+</div>
+
+<div class="wrap">
+<section class="hero"><div class="art"><img src="covers/2026-12-10/hero.png" alt="" onerror="this.style.display='none'"></div><div><div class="kick">▍ 今日の一本 — Lead Story</div><h2>脳で動かすロボットアーム、『技術者なし』で日常へ ― Neuralinkと新会社Kaon</h2><p>Neuralinkは12月8日、脳に植え込んだ装置『N1』で動かすロボットアームを、一部の治験参加者が同社の技術者の立ち会いなしで使えるようになったと発表した。FDAの承認を受けた段階で、腕は7つの関節と物をつかむグリッパーを持つ。首から下がまひした参加者の一人は、感謝祭の時期に自宅で9年ぶりに自分で食事をとったと報じられている。翌12月9日には、まひした人の脳活動から言葉を読み取る研究で知られるUCSFのエドワード・チャン医師らが新会社Kaonを公表し、累計2億6,500万ドルを集めたと発表した。BCIは『研究室の実演』から『自宅で毎日使う道具』と『大型投資』の段階に入りつつある。ただしNeuralinkの成果は同社の発表で、第三者による検証はまだない。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">01</span><span class="ch-name">命</span><span class="ch-en">Life &middot; SMA &amp; Neuromuscular</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-10/01_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">01.1 · 節目</span><h3>スピンラザ承認から10年、次は『年1回』の薬へ</h3><p>12月23日で、SMAの初の治療薬ヌシネルセン(スピンラザ)が米FDAに承認されてから10年になる。開発の基礎を築いた米コールド・スプリング・ハーバー研究所も節目として紹介している。同じ仕組み(アンチセンス核酸)の後継薬として、バイオジェンは年1回・80mgの投与をめざすsalanersenの第3相試験3本(STELLAR-1、STELLAR-2、SOLAR)を進めている。年3回の髄注(維持期)が年1回になれば、患者と家族の負担は大きく減る。</p><div class="src">SOURCE：<a href="https://www.cshl.edu/about-us/disease-funding-initiatives/sma/">Cold Spring Harbor Laboratory</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-10/01_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">01.2 · 医療体制</span><h3>成人のSMA患者が増え、診療体制に負担</h3><div class="upd">🔁 続報 — 12/5号(No.159): 同じ座談会(12/3)の記事から、今回は『左脚だけの筋萎縮』などの診断の多様性でなく、『成人SMA患者が1施設あたり年5〜20人のペースで増えている』という診療体制側の新しい指摘を追加。</div><p>米NeurologyLiveの12月3日の専門医座談会では、治療を受けて育った子どもが大人の診療に移り、成人も長く生きられるようになった結果、成人SMAの患者が1施設あたり年に5〜20人のペースで増えていると紹介された。専門医は『どう治療するのが最善か』の知識がまだ追いついていないと指摘する。これは専門家の見方で、全国的な統計ではない。</p><div class="src">SOURCE：<a href="https://neurologylive.com/view/evolving-clinical-spectrum-adults-living-spinal-muscular-atrophy">NeurologyLive(2026-12-03)</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>『年1回投与』をめざす次世代薬の開発と、『成人の診療をどう支えるか』が同時に課題に浮かんだ。日本の承認・保険・新生児スクリーニングでこの数日の新しい動きは確認できなかった。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">02</span><span class="ch-name">自由</span><span class="ch-en">Freedom &middot; BCI</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-10/02_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">02.1 · 今日の一本</span><h3>Neuralink、ロボットアームの『自立使用』を発表</h3><div class="upd">🔁 本号の今日の一本 — 詳しくはリード文を参照</div><p>Neuralinkは12月8日、植込み型BCIで動かすロボットアームを、一部の参加者が同社の技術者なしで日常の作業に使えるようになったと発表した。運動をつかさどる脳の部分(運動野)から『手を伸ばす・つかむ』という意図を読み取る仕組みで、腕は7関節とグリッパーを備える。同社は、自分で使える時間が増えたことでデータと改善の速度も上がったとしている。いずれも同社の発表に基づく内容で、独立した検証はまだない。</p><div class="src">SOURCE：<a href="https://www.therobotreport.com/inside-neuralinks-brain-controlled-robot-arm/">The Robot Report(2026-12)</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-10/02_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">02.2 · 資金</span><h3>発話BCIの新会社Kaon、2.65億ドルで登場</h3><p>米サンフランシスコのKaonは12月9日、累計2億6,500万ドルを集めてステルス状態から姿を現した。主導したのは米ベンチャーキャピタルのa16zとカリフォルニア大学の投資部門UC Investments。共同創業者のエドワード・チャン医師はUCSFの脳神経外科主任で、話せなくなったまひの人の脳活動から単語を直接読み取った研究を率いてきた。最初の製品は脳の表面に置く無線の植込み装置とAIで言葉を取り戻すもので、規制当局の承認を前提に2027年に臨床研究を始める予定。</p><div class="src">SOURCE：<a href="https://www.morningstar.com/news/business-wire/20261209592296/kaon-emerges-from-stealth-with-265-million-to-decipher-the-brains-neural-code">Morningstar(Business Wire, 2026-12-09)</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-10/02_3.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">02.3 · 研究</span><h3>反応のないICU患者の『隠れた意識』を脳波BCIで探る</h3><p>米コロンビア大学とニューヨーク・プレスビテリアン病院のチームは、脳の急性損傷で呼びかけに反応しない患者41人に、頭に着ける脳波(EEG)のBCIを試した。患者に『手を動かそうと考える』よう伝え、ピッという音の速さを変えられるかを調べたところ、操作できた患者の約半数は損傷から1週間以内に成功し、操作できたことは回復と強く関連していた。ただし反応は50秒近く遅れることが多く、評価には時間の余裕が必要という。論文は医学誌Brainに10月に掲載され、12月8日にも解説記事が出た。</p><div class="src">SOURCE：<a href="https://scientificinquirer.com/2026/12/08/hidden-minds-audible-answers-a-bedside-brain-computer-interface-reaches-unresponsive-icu-patients/">Scientific Inquirer(2026-12-08)</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>米国では『自宅での自立使用』と『大型資金』が同時に動き、中国の植込み型BCI利用者約120人(前号)と並んで実用化競争が加速。視線入力(Tobiiなど)の新しい発表は、この数日では確認できなかった。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">03</span><span class="ch-name">基盤</span><span class="ch-en">Foundation &middot; Public Health</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-10/03_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">03.1 · 感染症</span><h3>ナイジェリアがエボラ終息を宣言、ケニアは12月23日ごろの見込み</h3><p>ナイジェリアのパテ保健相は12月7日、42日間新しい感染者が出なかったとして、ブンディブジョ型エボラの終息を宣言した。同国の確定例は10月20日に首都圏で見つかった輸入例の1例のみで、ほかの人への感染はなかった。WHOのテドロス事務局長も祝意を示した。ケニアは11月11日に最後の患者が退院して42日間の見守りに入っており、新たな患者が出なければ12月23日ごろに終息を宣言できる見込み。ウガンダはすでに夏に終息を宣言している。</p><div class="src">SOURCE：<a href="https://www.aljazeera.com/news/2026/12/7/government-declares-nigeria-ebola-free-after-42-days-without-infection">Al Jazeera(2026-12-07)</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-10/03_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">03.2 · 感染症</span><h3>ソマリア:洪水のあと下痢・コレラ疑いが年間最多ペースに</h3><p>WHOによると、ソマリアでは今年に入って急性水様性下痢・コレラ疑いが4万2,000例を超え(死者は60人未満)、直近1週間の2,514例は今年最多だった。エルニーニョに伴う10月以降の洪水で1万5,000人超が家を追われ、たまった水が感染を広げている。ジフテリア疑いは3週間で45%増、デング熱は35%増、麻疹は121地区のうち100地区で報告された。なお数字は『疑い例』で、検査で確定した数は公表されていない。</p><div class="src">SOURCE：<a href="https://www.timeslive.co.za/news/africa/2026-12-05-somali-cholera-and-diarrhoea-cases-hit-yearly-high-as-el-nino-flooding-worsens-outbreaks/">TimesLIVE(ロイター, 2026-12-05)</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>エボラは『周辺国は終息、DRCは継続』という二極化が進む。国内のインフルエンザは第49週(12/1〜7)の全国値がまだ確認できず、次の厚労省発表で前号までの15.74(第48週)からさらに増えるかが焦点。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">04</span><span class="ch-name">畏敬</span><span class="ch-en">Wonder &middot; Cosmos</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-10/04_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">04.1 · 探査</span><h3>BepiColombo、日本時間けさ『みお』とMPOに分離へ</h3><div class="upd">🔁 続報 — 12/9号(No.160): 『今夜(12/9〜10)に分離予定』という予告の段階から、分離が実施される具体的な時刻(協定世界時22時45分ごろ=日本時間10日7時45分ごろ)が判明。結果はまだ発表されていない(会見は本日日本時間18時)。</div><p>ESAによると、日欧の水星探査機BepiColomboは協定世界時12月9日22時45分ごろ(日本時間10日7時45分ごろ)、欧州の周回機MPOが日本の『みお』をばねの力で切り離す予定。本号の発行時点では結果は出ておらず、成否はESAとJAXAの12月10日10時(中央ヨーロッパ時間、日本時間18時)の会見で発表される。12月16日にはMPOが『みお』の日よけを外して自分の軌道へ降り、科学観測は2027年4月に始まる予定。</p><div class="src">SOURCE：<a href="https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december">ESA(2026-12)</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-10/04_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">04.2 · 宇宙</span><h3>Gaia第4次データ公開:約28億天体、休眠ブラックホールは26個に</h3><p>ESAは12月2日、運用を終えた位置天文衛星Gaiaの66か月分の観測をまとめた第4次データ(DR4)を公開した。約20億個の星を含む約28億天体の位置・距離・明るさ・動きを収めた史上最も詳しい天の川の地図で、伴星を回る『休眠ブラックホール』は従来の3個から26個に増えた(新発見で最も重いGaia BH15は太陽の約37倍)。数千の系外惑星候補も含まれ、NASAの天文写真サイトAPODは約9,600個と紹介している。最終版DR5は2030年末以降の予定。</p><div class="src">SOURCE：<a href="https://www.ucl.ac.uk/news/2026/dec/gaia-unveils-two-billion-star-map-our-galaxy-and-beyond">UCL(2026-12)</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-10/04_3.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">04.3 · 量子</span><h3>中国チーム、500光子の量子状態で測定精度を約9倍に</h3><p>清華大学の孫麓岩教授のチームは、中国科学院系の中国科学技術大学や浙江大学と共同で、超伝導回路の中に平均で最大500個の光子をそろえた量子状態を作り、標準量子限界(古典的な方法の限界)を19.2デシベル上回る、つまり約9倍の精度で微小なずれを測ることに成功した。顕微鏡の『共焦点』の考え方を光子の数の空間に応用した手法で、Natureに11月下旬に掲載された。大規模な量子状態を確実に作って読み出す道筋を示した点が評価されている。</p><div class="src">SOURCE：<a href="https://quantumzeitgeist.com/ustc-photons-beat-quantum-limit-coordinated/">Quantum Zeitgeist(2026-11)</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>今日18時(日本時間)の会見でBepiColomboの分離が確認できれば、日本の『みお』が独り立ちする。CERNの12月の新しい発表は、この数日では確認できなかった。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">05</span><span class="ch-name">美</span><span class="ch-en">Beauty &middot; Human Origins &amp; Digitalization</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-10/05_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">05.1 · 臨床応用</span><h3>脳の『デジタルツイン』で加齢と認知症を調べる</h3><p>一人ひとりの脳の働きを模したコンピューターモデル(脳のデジタルツイン)を作り、加齢や認知症と生活環境との関係を調べた研究がNature Biomedical Engineeringに載った(11月25日報道)。モデルは選んだ脳の仕組みを再現するもので、記憶や意識をまるごと写したものではない。英ウォリック大学などの総説(Nature Reviews Electrical Engineering)は、脳ツインの精度を決めるのは計算力より『生きた脳をどれだけ細かく測り、検証し、更新できるか』だと指摘し、測定に基づく新しい尺度を提案している。</p><div class="src">SOURCE：<a href="https://www.thebrighterside.news/post/digital-brain-twins-link-aging-and-dementia-with-environmental-conditions/">The Brighter Side of News(2026-11)</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-10/05_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">05.2 · 提案</span><h3>全脳エミュレーションに『共通の物差し』を</h3><p>脳をまるごとコンピューター上に再現する『全脳エミュレーション』について、予測が当たるかだけでなく、仕組み(因果関係)まで正しく再現できているかを4段階で評価する共通のベンチマークが必要だとする提案が出ている(約1か月前の公開、査読前の論考)。何をもって『再現できた』とするかは、将来のマインドアップロードや意識の議論にも直結する。</p><div class="src">SOURCE：<a href="https://davyneuro.substack.com/p/whole-brain-emulation-needs-a-benchmark">Davy Neuro(Substack, 2026-11)</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-10/05_3.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">05.3 · 論争</span><h3>AIの『自己報告』は信じられるか ── 内省研究の整理</h3><div class="upd">🔁 続報 — 12/9号(No.160): マイクロソフトAI責任者が『AIは苦しめない』と述べた企業側の立場の段階から、AIの内省能力を調べる学術研究や哲学的総説の整理が新たに加わり、議論が実証・理論・企業方針の三方向に広がった。</div><p>12月2日のDigital Minds Newsletter第6号は、大規模言語モデルが自分の内部状態をどこまで正しく報告できるかを調べる『内省』研究や、意識の高次理論をAIに当てはめる論考を整理した。学術誌Philosophy Compassにも『デジタルな心』をめぐる哲学・認知科学の論点をまとめた総説が載っている。前号のスレイマン氏の『AIは苦しめない』発言と合わせ、AI意識は実証・理論・企業方針の三方向で議論が続く。</p><div class="src">SOURCE：<a href="https://www.digitalminds.news/p/llm-introspection-research-inter">Digital Minds Newsletter #6(2026-12-02)</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>『脳ツイン』は医療応用(認知症)が先行し、全脳の再現は測定技術がボトルネック。AIの『意識』をめぐる議論は、研究者だけでなく企業・学術の立場の違いとしても広がり続けている。</p></div></section><section class="closing"><div class="mk">✦</div><p>木曜日の便り。自由の章では、Neuralinkが脳に植え込んだ装置で動かすロボットアームを技術者の立ち会いなしで使える段階に進めたことと、発話BCIの新会社Kaonが2億6,500万ドルを集めて登場したことを届けた。命の章では、スピンラザ承認10年の節目と、成人SMA診療にかかる負担の増加を伝えた。基盤の章では、ナイジェリアのエボラ終息宣言と、ソマリアのコレラ・下痢の急増を届けた。畏敬の章では、水星探査機BepiColomboの分離と、Gaiaが描いた約28億天体の銀河地図、中国チームの量子精密測定を伝えた。美の章では、脳のデジタルツインの医療応用と、AIの『自己報告』をめぐる内省研究の広がりを届けた。</p><p class="night">良い一日を。 — JaH</p></section>
+</div>
+
+<div class="colophon">
+  THE DAILY SIGNAL　·　DAILY INTELLIGENCE BRIEFING　·　No.161 · 2026.12.10 (木)<br>
+  EDITED BY <span class="c">JaH</span>　·　SOURCES PRIORITIZE PRIMARY / OFFICIAL　·　FIGURES AS OF PUBLICATION
+</div>
+
+</body>
+</html>
