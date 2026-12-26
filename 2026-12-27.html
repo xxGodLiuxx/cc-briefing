@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE DAILY SIGNAL — 2026.12.27 (日) · No.178</title>
+<meta name="author" content="JaH">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" sizes="32x32" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!--
+  THE DAILY SIGNAL : fixed magazine template (refined SF / Detroit: Become Human / CyberLife).
+  CSS and structure are fixed every day = one consistent brand. Only photos and content change per issue.
+  Placeholders filled by build_html.py: DATE_TITLE, NO, COVER_H1, COVER_DATE, COVER_LEAD, ALERT,
+  SOURCES, STATUS_DATE, COLO_LINE, plus the main-content marker just before the colophon.
+  Visibility first (min 16px, high contrast). Cover image = covers/(DATE)/cover.png.
+  NOTE: keep this comment free of curly-brace tokens and html-comment markers so string-replace never collides.
+-->
+<style>
+:root{
+  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Roboto Mono","Noto Sans Mono",monospace;
+  --bg:#070b10; --bg2:#0a1119; --paper:#0e1620; --paper2:#121d28;
+  --ink:#eaf2f8; --soft:#a8bac8; --muted:#6c8092; --line:#192937; --line2:#243748;
+  --ng:#3fc9e6; --ng2:#63d8f0; --warm:#e6a85a; --alert:#ff5e6c;
+  --fs-body:18px; --fs-small:16px; --fs-h3:23px; --fs-h2:31px; --lh:1.85;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; color:var(--ink); font-family:var(--sans); font-size:var(--fs-body); line-height:var(--lh);
+  background:
+    radial-gradient(1100px 540px at 82% -6%, rgba(63,201,230,.06), transparent 60%),
+    radial-gradient(820px 560px at 4% 8%, rgba(63,201,230,.035), transparent 55%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+a{color:var(--ng); text-decoration:none; border-bottom:1px solid rgba(63,201,230,.28);}
+a:hover{border-bottom-color:var(--ng);}
+img{display:block;}
+.cover{position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; background:var(--bg);}
+.cover .ph{position:absolute; inset:0; z-index:0;}
+.cover .ph img{width:100%; height:100%; object-fit:cover; opacity:.55; filter:saturate(1.02) contrast(1.03);}
+.cover .ph::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,11,16,.5) 0%, rgba(7,11,16,.25) 40%, rgba(7,11,16,.95) 100%);}
+.cover .ph.empty{background:radial-gradient(900px 620px at 50% 28%, #10202c, #070b10 72%);}
+.cover .frame{position:absolute; inset:22px; border:1px solid rgba(63,201,230,.16); z-index:2; pointer-events:none;}
+.cover .frame::before{content:""; position:absolute; top:-1px; left:-1px; width:46px; height:46px; border-top:2px solid var(--ng); border-left:2px solid var(--ng);}
+.cover .frame::after{content:""; position:absolute; bottom:-1px; right:-1px; width:46px; height:46px; border-bottom:2px solid var(--ng); border-right:2px solid var(--ng);}
+.cover .inner{position:relative; z-index:3; padding:0 6vw 12vh; max-width:1200px; margin:0 auto; width:100%;}
+.cover .flag{display:inline-flex; align-items:center; gap:11px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.32em; text-transform:uppercase; color:var(--ng); margin-bottom:26px;}
+.cover .flag::before{content:""; width:32px; height:2px; background:var(--ng); box-shadow:0 0 10px rgba(63,201,230,.6);}
+.cover h1{font-family:var(--serif); font-weight:600; font-size:clamp(40px,5.6vw,72px); line-height:1.18; margin:0; letter-spacing:.01em; max-width:15em; text-shadow:0 2px 34px rgba(0,0,0,.55);}
+.cover .date{margin-top:24px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.2em; color:var(--soft);}
+.cover .lead{margin-top:22px; max-width:33em; color:#d4e1ea; font-size:20px; line-height:1.82;}
+.statusbar{position:relative; z-index:3; max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:11px 28px;
+  border-top:2px solid var(--ng); border-bottom:1px solid var(--line); padding:13px 6vw; background:linear-gradient(180deg, rgba(63,201,230,.05), rgba(14,22,32,.5));}
+.statusbar .seg{font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.13em; color:var(--soft); white-space:nowrap;}
+.statusbar .seg b{color:var(--ink); font-weight:600;}
+.statusbar .seg .c{color:var(--ng);}
+.statusbar .dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--ng); box-shadow:0 0 8px rgba(63,201,230,.7); margin-right:9px; vertical-align:middle;}
+.statusbar .sep{width:1px; height:16px; background:var(--line2);}
+.wrap{max-width:1200px; margin:0 auto; padding:0 6vw;}
+.hero{display:grid; grid-template-columns:1.12fr 1fr; gap:40px; align-items:center; padding:76px 0 66px; border-bottom:1px solid var(--line);}
+.hero .art{aspect-ratio:4/3; overflow:hidden; border:1px solid var(--line2); background:var(--paper); position:relative;}
+.hero .art img{width:100%; height:100%; object-fit:cover;}
+.hero .art.empty{background:linear-gradient(135deg,#13242f,#0a141c);}
+.hero .art::before{content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--ng),transparent); z-index:1;}
+.hero .kick{font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.24em; text-transform:uppercase; color:var(--ng);}
+.hero h2{font-family:var(--serif); font-weight:600; font-size:clamp(27px,3.2vw,40px); line-height:1.34; margin:16px 0 0;}
+.hero p{color:var(--soft); font-size:19px; line-height:1.8; margin:18px 0 0;}
+.chapter{padding:62px 0 16px; border-bottom:1px solid var(--line);}
+.ch-head{display:flex; align-items:center; gap:18px;}
+.ch-no{font-family:var(--mono); font-weight:700; font-size:16px; letter-spacing:.04em; color:var(--ng);
+  width:42px; height:42px; border:1px solid var(--ng); border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none; box-shadow:0 0 14px rgba(63,201,230,.18) inset;}
+.ch-name{font-family:var(--serif); font-weight:600; font-size:32px; letter-spacing:.02em;}
+.ch-en{font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-left:auto;}
+.ch-bar{height:1px; background:linear-gradient(90deg, var(--ng), rgba(63,201,230,0) 60%); margin:20px 0 36px;}
+.article{display:grid; grid-template-columns:320px 1fr; gap:32px; padding:28px 0; border-bottom:1px dashed var(--line2);}
+.article:last-of-type{border-bottom:none;}
+.article .art{aspect-ratio:5/4; overflow:hidden; border:1px solid var(--line2); background:var(--paper); position:relative;}
+.article .art img{width:100%; height:100%; object-fit:cover;}
+.article .art.empty{background:linear-gradient(135deg,#12222d,#0a141c);}
+.article .art::before{content:""; position:absolute; top:0; left:0; width:34px; height:2px; background:var(--ng); z-index:1;}
+.article .txt .etag{display:inline-block; margin-bottom:11px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.16em; text-transform:uppercase; color:var(--ng);}
+.article .txt h3{font-family:var(--serif); font-weight:600; font-size:var(--fs-h3); line-height:1.5; margin:0 0 12px;}
+.article .txt .upd{display:inline-block; margin:0 0 12px; padding:3px 12px; border:1px solid rgba(230,168,90,.4); border-left:2px solid var(--warm);
+  font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.05em; color:var(--warm);
+  background:linear-gradient(90deg, rgba(230,168,90,.08), transparent);}
+.article .txt p{margin:0; color:var(--ink); opacity:.96;}
+.article .src{margin-top:13px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.04em; color:var(--muted);}
+.article .src a{color:var(--soft);}
+.pull{margin:24px 0 8px; padding:6px 0 6px 22px; border-left:2px solid var(--ng); background:linear-gradient(90deg, rgba(63,201,230,.05), transparent);}
+.pull .lbl{display:block; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.2em; text-transform:uppercase; color:var(--ng); margin-bottom:8px;}
+.pull p{margin:0; font-family:var(--serif); font-size:19px; line-height:1.72; color:#dbe6ee;}
+.closing{padding:76px 0; border-bottom:1px solid var(--line);}
+.closing .mk{font-family:var(--serif); font-size:26px; color:var(--ng); margin-bottom:22px; text-shadow:0 0 18px rgba(63,201,230,.3);}
+.closing p{max-width:36em; color:var(--soft); line-height:1.95; margin:0 0 16px;}
+.closing .night{font-family:var(--serif); font-size:21px; color:var(--ink); margin-top:24px;}
+.colophon{max-width:1200px; margin:0 auto; padding:34px 6vw 72px; font-family:var(--mono); font-size:var(--fs-small); letter-spacing:.14em; color:var(--muted); line-height:2.3;}
+.colophon .c{color:var(--ng);}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr; gap:24px;}
+  .article{grid-template-columns:1fr; gap:16px;}
+  .article .art{aspect-ratio:16/9;}
+  .ch-en{display:none;}
+}
+/* ===== レイアウト変種: ベースデザイン(色/書体/部品)は統一、配置だけ号ごとに変える =====
+   build_html.py が日付から body class(lay-a/b/c/d)を選び、毎号レイアウトが変わる。 */
+body.lay-b .hero{grid-template-columns:1fr 1.12fr;}
+body.lay-b .hero>.art{order:2;}
+body.lay-b .article{grid-template-columns:1fr 320px;}
+body.lay-b .article>.art{order:2;}
+body.lay-b .article .art::before{left:auto; right:0;}
+body.lay-c .hero{grid-template-columns:1fr 1.2fr;}
+body.lay-c .hero>.art{order:2; aspect-ratio:16/9;}
+body.lay-c .article:nth-of-type(even){grid-template-columns:1fr 320px;}
+body.lay-c .article:nth-of-type(even)>.art{order:2;}
+body.lay-d .hero{grid-template-columns:1fr; gap:26px;}
+body.lay-d .hero>.art{aspect-ratio:21/9;}
+body.lay-d .article{grid-template-columns:1fr; gap:18px;}
+body.lay-d .article>.art{aspect-ratio:16/9;}
+body.lay-d .pull{border-left:none; border-top:2px solid var(--ng); padding:14px 0 0;}
+</style>
+</head>
+<body class="lay-d">
+
+<section class="cover">
+  <div class="ph empty"><img src="covers/2026-12-27/cover.png" alt="" onerror="this.style.display='none'"></div>
+  <div class="frame"></div>
+  <div class="inner">
+    <span class="flag">The Daily Signal</span>
+    <h1>エボラ死者、7,000人を超える<br>コンゴ民主共和国、記録上2番目の規模に</h1>
+    <div class="date">DAILY INTELLIGENCE BRIEFING · NO.178 · 2026.12.27 (SUN)</div>
+    <p class="lead">日曜日の便り。今日の一本は、コンゴ民主共和国のエボラ流行で死者が7,000人を超え、記録上2番目に多い死者数になったこと。基盤の章ではこれに加え、米国でエムポックスのクレードIbが国内に定着しつつあるとのCDCの警告と、ケニアで死んだカバの肉を食べた住民5人が炭疽で死亡したことを、自由の章では、韓国が4,000億ウォン規模でBCIの商用化を進める計画と、承認済み植込み型BCI「NEO」が浙江省で初めて処方されたこと、視覚の再建をめざす上海の曦漣科技が1億元超を調達したことを、畏敬の章では、恒星の磁場が惑星の大気を吸い取っている兆候がハッブルで見つかったことと、中国のグルーボールと原子核時計がScience誌の年間成果に選ばれたこと、初の個別化mRNAがんワクチンがFDAの優先審査に指定されたことを、美の章では、22万人の電子カルテから腎臓のデジタルツインをつくる試みと、AIに意識はないとするNatureの論評への反論を、命の章では、ゾルゲンスマ後の腫瘍リスクをめぐる検査指針づくりと、SMA薬リスジプラムに見つかった抗がん作用を届ける。</p>
+  </div>
+</section>
+
+<div class="statusbar">
+  <span class="seg"><span class="dot"></span>EDITION <b>No.178</b></span><span class="sep"></span>
+  <span class="seg">DATE <b>2026.12.27 SUN</b></span><span class="sep"></span>
+  <span class="seg">ALERT <b class="c">🟡注目</b></span><span class="sep"></span>
+  <span class="seg">SOURCES <b>52</b></span><span class="sep"></span>
+  <span class="seg">EDITOR <b class="c">JaH</b></span>
+</div>
+
+<div class="wrap">
+<section class="hero"><div class="art"><img src="covers/2026-12-27/hero.png" alt="" onerror="this.style.display='none'"></div><div><div class="kick">▍ 今日の一本 — Lead Story</div><h2>エボラの死者が7,000人を超える ── コンゴ民主共和国の流行、記録上2番目に多い死者に</h2><p>12/25号の続報 ── コンゴ民主共和国(DRC)の保健省は12月26日、5月15日に流行を宣言したブンディブギョ株によるエボラの死者が7,021人、確定例が1万3,946例になったと発表した(AP通信など)。致死率は50%を超え、死者数は2014〜2016年の西アフリカの流行に次いで記録上2番目に多い。回復した人は3,921人と報じられている(一部の報道のみ)。明るい材料もあり、南キブ、北ウバンギ、南ウバンギ、バ・ウエレの4州では42日間新たな確定例が出ておらず、終息宣言への一歩となる。一方で東部では戦闘が続き、5月以降に医療施設への攻撃は130件を超えた。ロイター通信の衛星画像の分析は、被害の大きい2地域で公式の死者数が大幅に少なく見積もられている可能性を指摘している。ブンディブギョ株に承認されたワクチンや治療薬はまだなく、3種類のワクチンを評価する試験「Tumaini」の最初の結果は2027年1月中に得たいとされている(前号既報)。ケニア、ナイジェリア、ウガンダはすでに終息を宣言しており、市中感染が続く国はDRCだけだ。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">01</span><span class="ch-name">命</span><span class="ch-en">Life &amp; SMA &amp; Neuromuscular</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-27/01_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">01.1 · 安全性</span><h3>ゾルゲンスマ後の腫瘍リスク、専門家が検査の指針づくりへ ── 1月にノバルティスと協議、3月の学会で主要議題に</h3><p>ロイター通信(12月15日)によると、SMAの遺伝子治療ゾルゲンスマを受けた患者の腫瘍の検査について、専門家が指針の見直しを進めている。ノバルティスは11月、2019年の承認以降に治療を受けた人で腫瘍の報告が9件あり、うち2件は遺伝子治療との関連が確定したと公表していた。米筋ジストロフィー協会(MDA)とフロリダ大学のバリー・バーン氏によると、検査の指針について1月にノバルティスとの会合が予定され、3月のMDAの年次総会で主要な議題になる。幼い患者ではMRIに鎮静が必要で、SMAの人には呼吸の危険が伴うため、血液検査も選択肢になりうるという。記事は、発症前に治療する新生児での利益は「依然として非常に大きい」とする見方を紹介する一方、長期のリスクが不確かなため治療を見合わせる年長の患者もいると伝えた。欧州医薬品庁(EMA)は安全性の警告を出していない。</p><div class="src">SOURCE：<a href="https://www.yahoo.com/news/science/articles/doctors-guidelines-novartis-gene-therapy-110738668.html">ロイター(Yahoo News)(2026-12-15) / WHBL / SMA News Today / SMA Europe</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-27/01_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">01.2 · 前臨床</span><h3>SMA治療薬リスジプラムに抗がん作用 ── がん遺伝子MYBの「毒エクソン」を利用(前臨床)</h3><p>米国がん学会の学術誌Cancer Researchに12月23日、SMAの飲み薬リスジプラム(商品名エブリスディ)が、がん細胞の生存に重要な遺伝子の「ポイズン(毒)エクソン」に作用して抗腫瘍効果を示すという研究が掲載された。リスジプラムはSMN2遺伝子のスプライシング(RNAの編集)を変えてSMNたんぱく質を増やす薬だが、研究では、骨髄系の細胞で働く転写因子MYBなどの遺伝子に、mRNAを分解へ導く毒エクソンを取り込ませ、MYBたんぱく質を減らすことが分かった。培養細胞と動物の腫瘍モデルで増殖を抑え、その効果は腫瘍がどれだけMYBに依存しているかと相関した。細胞や動物での前臨床段階の結果で、がん患者への効果や安全性はまだ分かっていない。</p><div class="src">SOURCE：<a href="https://aacrjournals.org/cancerres/article/doi/10.1158/0008-5472.CAN-26-0928/790624/Risdiplam-Targets-Splicing-of-Oncogenic">Cancer Research(2026-12-23)</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-27/01_3.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">01.3 · 総括</span><h3>「革新は公平な普及を伴わず」── 治療の10年、低・中所得国に届かない現実を専門誌が議論</h3><p>Nature Reviews Neurologyに12月、SMAの疾患修飾治療の10年を振り返った総説への投書「公平な普及なき革新:SMAからの教訓」と、総説の著者による返答が掲載された。投書は、WHOが2023年にリスジプラムを必須医薬品モデルリストに加えるのを見送ったことを根強い不公平の表れだと指摘し、総説の著者らも、多くの低・中所得国では治療の選択肢がなお限られていると認めた。Muscle &amp; Nerve誌の2026年の論文も、SMAの治療薬は50か国以上で承認されているが、必要とする多くの人にはまだ届いていないとしている。米国ではCure SMAが、SMAはもはや乳児の遺伝性の死因の第1位ではないと表明したばかりで(前号既報)、国による差が際立つ。</p><div class="src">SOURCE：<a href="https://www.nature.com/articles/s41582-026-01301-z">Nature Reviews Neurology(2026-12) / Muscle &amp; Nerve</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>Cure SMAの12月22日の発表文によると、米国でのSMAの平均診断年齢は2016年の458日から現在は7日に縮まった(要確認)。インド・ケーララ州の三つ子のゾルゲンスマ投与(1月5日までが目標)は、本号締切時点で報道を確認できない。日本では、12月23〜26日にSMAの承認・保険・新生児スクリーニングに関する新たな公式発表を確認できなかった。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">02</span><span class="ch-name">自由</span><span class="ch-en">Freedom &amp; BCI &amp; Eye-Tracking</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-27/02_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">02.1 · 政策</span><h3>韓国、BCIの商用化に4,000億ウォン ── 2035年の実用化をめざし、臨床用の電極を国内で製造へ</h3><div class="upd">🔁 続報 — 12/26号: 2027年のブレイン・リンク・イニシアチブ予算は195億ウォン(脳産業295億ウォンの内数)と既報。新情報: 科学技術情報通信部が同イニシアチブに4,000億ウォン規模を投じ2035年までの商用化をめざす計画を発表、DGISTが臨床用電極の製造拠点になる。</div><p>韓国の科学技術情報通信部は、来年から「ブレイン・リンク・イニシアチブ」に4,000億ウォン規模を投じ、BCIの研究開発と製造・検証の拠点づくりを進め、2035年までの商用化をめざすと明らかにした(12月24日の報道)。植込み型BCIの最大の壁は臨床試験の基盤で、脳に埋め込む電極をGMP(医療機器などの製造品質基準)に沿ってつくれる施設が国内に少ない。そこで、BCI電極の製造で国内の大学・研究機関として初めてGMP認証を得た大邱慶北科学技術院(DGIST)が事業団と協定を結び、来年から臨床研究用の電極をDGISTの施設でつくる。来年はBCIのパッケージング施設やサルでの検証施設も加える計画で、同部の担当局長は「臨床入りを早めるため支援を惜しまない」と述べた。前号で伝えた2027年予算では、同イニシアチブに195億ウォンが配分されているが、4,000億ウォンの期間や年度ごとの配分は報道では示されておらず、要確認。</p><div class="src">SOURCE：<a href="https://en.sedaily.com/business/2026/12/24/korea-commits-400-billion-won-to-commercialize-brain">ソウル経済新聞(2026-12-24) / DigitalToday / 亜洲経済</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-27/02_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">02.2 · 商用展開</span><h3>承認済み植込み型BCI「NEO」、浙江省で初の処方と手術 ── 江蘇省に続き地方の病院へ</h3><div class="upd">🔁 続報 — 12/25号: NEOが江蘇省人民医院で初の臨床使用と既報。新情報: 浙江省杭州市第一人民医院でも初めて処方・植込み手術が行われ、商用展開の地域が拡大した。</div><p>西湖大学医学院附属杭州市第一人民医院は、博睿康(Neuracle)の植込み型BCI「NEO」を承認後に浙江省で初めて処方し、高い位置の脊髄損傷で四肢がまひした55歳の男性に植え込んだ(12月25日に杭州市が公表)。NEOは硬膜の外側に置いた電極で脳波を読み取り、手を動かそうとする意図を解読して手のつかむ動作を補う装置で、手術ではロボットで電極の位置を決め、O-armの3次元画像で誘導して低侵襲に行った。対象は高位頸髄損傷による四肢まひで、18〜60歳、受傷から1年以上たち、上肢の機能が一部残る人とされる。NEOは2026年3月に世界で初めて販売承認を受けた植込み型BCIで、12月21日には江蘇省人民医院でも省内初の臨床使用が報じられた(既報)。術後の効果のデータはまだ公表されていない。</p><div class="src">SOURCE：<a href="https://www.ithome.com/1/047/418.htm">IT之家(2026-12-25) / 新華網(浙江) / 杭州網 / 鳳凰網科技</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-27/02_3.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">02.3 · 資金調達</span><h3>視覚の再建をめざす上海の曦漣科技、1億元超を調達 ── 証券会社は「2027年が承認の山場」</h3><p>上海の曦漣科技(SiClink)は12月25日、1億元を超える新たな資金調達を終えたと発表した(投資界など)。深創投や元璟資本など7社が新たに出資し、既存株主の高瓴創投と藍馳創投も追加で出資した。同社は上海科技大学の研究員、何飛氏が2025年12月に創業し、脳に信号を「書き込む」刺激と「読み取る」解読を組み合わせた侵入型の双方向BCIを開発しており、最初の用途に視覚の再建を据える。6月には数千万元を調達していた。中信建投証券のリポートは、運動や視覚の再建では商業化が始まる製品が出てきた一方、言語の再建はまだ臨床研究の段階で、2027年は一部の主要製品が登録証(承認)を得る重要な時期になるとみている(新浪財経の要約)。調達額の詳細は公表されていない。</p><div class="src">SOURCE：<a href="https://news.pedaily.cn/202612/573672.shtml">投資界(2026-12-25) / 智通財経(Investing.com) / 新浪財経</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>Neuralinkの視覚用BCI「Blindsight」は、マスク氏が「最初の植込みの準備ができ、FDAの承認待ち」としており(既報)、承認の発表が次の焦点。本格試験LINKの2人目以降の植込みは、本号締切時点で確認できない。視線入力については、12月24〜26日に新たな一次発表を確認できなかった。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">03</span><span class="ch-name">基盤</span><span class="ch-en">Foundation &amp; Public Health</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-27/03_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">03.1 · 感染症</span><h3>エボラの死者が7,000人超 ── 4州で42日間新規例なし、東部では戦闘が対応を阻む(詳細は今日の一本)</h3><div class="upd">🔁 続報 — 12/25号: ECDC集計(12月21日時点)で確定1万3,759例・死者6,917人、次回更新は2027年1月7日まで休止と既報。新情報: DRC保健省発表(12月26日)で確定1万3,946例・死者7,021人に増加、致死率50%超で記録上2番目に多い死者数に、4州で42日間新規例なし、東部では医療施設への攻撃が130件を超えた。</div><p>DRC保健省によると、12月26日時点で確定1万3,946例・死者7,021人となり、致死率は50.3%に達した。前号まで参照した欧州疾病予防管理センター(ECDC)の集計は1月7日まで更新が止まっているため、当面は保健省の発表が主な情報源になる。新規例の中心は、かつての震源地イトゥリ州から北キブ州に移りつつあり、12月23日の日報では新規47例のうち北キブ州が28例、イトゥリ州が16例だった(民間集計)。WHOは、医療を届けるため少なくとも6か月の人道的休戦を国連安全保障理事会に求めている(既報)。</p><div class="src">SOURCE：<a href="https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347">ABCニュース(AP) / PBS / CBC / 新華社 / デイリー・サバ / ebola-tracker(2026-12-26)</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-27/03_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">03.2 · 感染症</span><h3>米国でエムポックス「クレードIb」が国内に定着か ── CDCが健康警報、渡航歴のない感染が多数に</h3><p>米疾病対策センター(CDC)は12月21日、健康警報ネットワーク(HAN)で、エムポックスのクレードIbが、米国でこれまで主流だったクレードIIbを追い越しつつあるとの注意喚起を出した。2024年11月以降、31州とプエルトリコで360例を超えるクレードIbの感染が確認され、うち300例超は2026年6月以降の報告で、11月時点では新たな患者の多くに海外渡航歴がなかった。CDCは一般の人へのリスクは低いとし、重症化しやすいかどうかはまだ判断していない。対象となる高リスクの人には2回接種のワクチン(JYNNEOS)を勧め、医療機関にはクレードを区別できる検査を求めている。カナダ・トロントでも12月にクレードIbの流行が宣言されている(既報)。</p><div class="src">SOURCE：<a href="https://www.cdc.gov/han/php/notices/han00535.html">米CDC(HAN 00535、2026-12) / Medscape / NBCニュース / Contagion Live</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-27/03_3.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">03.3 · 感染症</span><h3>ケニアで炭疽、死んだカバの肉を食べて5人死亡 ── 1,400人超を「感染の恐れ」と特定</h3><p>ケニア沿岸部キリフィ郡マガリニでは、12月1日にサバキ川の浅瀬で見つかったカバを住民が殺して肉を分け合い、炭疽菌による集団感染が起きた(12月16日の報道)。12歳の少女を含む5人が死亡し、23人が入院、150人を超える人に症状が出た。マリアカニの国立獣医研究所の検査でカバの筋肉から炭疽菌が検出され、郡当局は1,456人を感染の恐れがある人として特定し、死んだ動物を食べないよう呼びかけている。家畜への一斉ワクチン接種も検討されている。本紙では未報だったため、やや遅れて伝える。</p><div class="src">SOURCE：<a href="https://www.standardmedia.co.ke/coast/article/2001564374/five-dead-after-consuming-hippo-meat-in-kilifi">ザ・スタンダード / サウスチャイナ・モーニング・ポスト / Hawaii News Now(AP)(2026-12-16)</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>米国の麻疹は、CDCの全国集計が年末の休止を経て12月29日に再開する予定で、12月17日時点の9,210例・死者22人からの増え方が焦点(既報)。鳥インフルエンザH5は、CDCの週報で12月12日までの週に新たなヒト感染の報告はなく、2026年の米国の確定例は5例(ほかに疑い1例)で、いずれも乳牛の農場で働く人だった(CDC FluView第49週)。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">04</span><span class="ch-name">畏敬</span><span class="ch-en">Wonder &amp; Cosmos &amp; Astrophysics</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-27/04_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">04.1 · 宇宙物理学</span><h3>恒星が惑星の大気を「磁力で吸い取る」── ハッブルが若い海王星サイズの惑星で観測</h3><p>NASAのハッブル宇宙望遠鏡の観測から、約140光年先の若い惑星「きょしちょう座DS星A b」から逃げ出した大気を、主星の磁場がとらえて主星へ引き寄せている兆候が見つかった。レオナルド・ドス・サントス氏らがNature Astronomyに発表した(12月24日)。海王星ほどの大きさで8日で主星を回るこの惑星について、紫外線の観測で水素が秒速約100〜400キロで主星に向かって動き、軌道の前後にもガスが広がっていることを捉え、オランダ・ライデン大学のアンドレス・プレサ氏のモデルと比べて、磁力線に沿ってガスが主星へ流れ込んでいると結論づけた。惑星は10億年あたり地球4個分を超える物質を失う可能性があるという。NASAは磁気による「吸い取り」を確かめた初の例としているが、磁場による説明はモデルに基づく最有力の解釈で、著者らはヘリウムなどの観測や3次元シミュレーションによる検証を提案している。</p><div class="src">SOURCE：<a href="https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/">NASA(2026-12) / Phys.org</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-27/04_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">04.2 · 物理学</span><h3>中国のグルーボールと原子核時計がScience誌「今年の10大成果」に ── 首位は「AIによる数学の変革」</h3><p>米Science誌は2026年の「ブレークスルー・オブ・ザ・イヤー」に「AIによる数学の変革」を選び(新華社は12月18日に報道)、AIが生成した数百本の論文などを挙げつつ、どれだけの成果が検証に耐えるかはまだ分からないとも記した。次点の9つには、中国科学院高能物理研究所の北京スペクトロメーターIII(BESIII)実験が、粒子X(2370)をグルーオン(強い力を伝える粒子)を主成分とする「グルーボール」と特定した成果と、欧州と中国の独立したチームによる初の原子核時計(トリウム229の遷移を利用)が入った。中国の原子核時計は清華大学の丁世謙氏らのチームによるもので、英Physics World誌は原子核時計の開発者たちに2026年の年間最優秀成果を贈った。ただし、グルーボールは純粋にグルーオンだけの粒子とまではいえず独立した確認が重要とされ、原子核時計もまだ光時計の精度には届いていない。前号で伝えたNature誌の「今年の10人」(黄燕萍氏)に続き、中国の基礎物理が国際的に評価された。</p><div class="src">SOURCE：<a href="https://www.science.org/content/article/breakthrough-2026">Science(2026-12) / 新華社 / チャイナ・デイリー / Physics World</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-27/04_3.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">04.3 · 医薬</span><h3>初の「個別化mRNAがんワクチン」、FDAが優先審査 ── 切除後のメラノーマで再発リスク42%減</h3><p>米メルクとモデルナは12月22日、手術で取りきった病期IIB〜IVのメラノーマ(悪性黒色腫)に対し、患者ごとのがんの変異に合わせてつくるmRNAワクチン「インティスメラン」を免疫チェックポイント阻害薬キイトルーダ(ペムブロリズマブ)と併用する治療について、FDAが承認申請を受理し優先審査に指定したと発表した。審査の目標日は2027年6月28日。根拠となった第3相試験INTerpath-001(1,137人)の結果はNEJMに掲載され(12月17/24日号)、再発または死亡のリスクはキイトルーダ単独より42%低く(ハザード比0.58)、2年時点で再発がない人の割合は82.2%対70.0%だった(ASCO Postの報道)。全生存期間は中間解析で有意差の基準に達していない。承認されれば初の個別化ネオアンチゲン療法で、初のmRNAによるがん治療になると両社は説明している。</p><div class="src">SOURCE：<a href="https://www.onclive.com/view/fda-grants-priority-review-to-intismeran-pembrolizumab-in-melanoma">OncLive(2026-12-22) / CancerNetwork / ASCO Post</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>ISSの冷却ポンプ交換の2回目の船外活動(米国の船外活動103回目)は、27日(日)の米東部時間午前7時30分(日本時間27日午後9時30分)に始まる予定。メノン、クトリック両飛行士が、残る継ぎ手2つを外して故障したポンプを取り外し、予備品を取り付ける。24日の1回目では、継ぎ手2つのほか電気コネクター5つのうち3つを外し、両方のポンプのボルトを緩めていた。必要なら3回目(104回目)を行う(NASA、Space.com)。中国国家航天局とCERNについては、12月24〜26日に本紙で扱える新たな一次発表を確認できなかった。</p></div></section><section class="chapter"><div class="ch-head"><span class="ch-no">05</span><span class="ch-name">美</span><span class="ch-en">Beauty &amp; Human History &amp; Digitization</span></div><div class="ch-bar"></div><div class="article"><div class="art"><img src="covers/2026-12-27/05_1.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">05.1 · デジタルツイン</span><h3>22万人の電子カルテから「腎臓のデジタルツイン」── 2型糖尿病の腎機能の行方を一人ひとり予測</h3><p>米フロリダ大学のHongyu Chen氏らは、2型糖尿病の人の腎臓の悪化を一人ひとり予測する「デジタルツイン」の枠組み「T2DTwin」をCommunications Medicineに発表した(12月23日)。2012〜2021年のフロリダ州の臨床研究ネットワーク「OneFlorida+」の電子カルテから2型糖尿病の成人22万8,688人を集め、ニューラル・オペレーターと呼ばれる手法で腎機能の指標(推算糸球体濾過量、eGFR)の推移を予測し、SGLT2阻害薬のように変えられる要因が経過にどう影響するかを調べられるようにした。日常の診療データから腎臓の経過を個別に予測する手段はまだ限られている、というのが研究の動機だ。過去のデータに基づくモデルで、実際の治療判断に使うには前向きの検証が必要になる。</p><div class="src">SOURCE：<a href="https://www.nature.com/articles/s43856-026-02061-z">Communications Medicine(2026-12-23)</a></div></div></div><div class="article"><div class="art"><img src="covers/2026-12-27/05_2.png" alt="" onerror="this.style.display='none'"></div><div class="txt"><span class="etag">05.2 · AI倫理</span><h3>「AIに意識はない」は言い過ぎか ── Natureの否定論に、Frontiers誌で反論</h3><p>シリング氏、キンフェ氏、クラウス氏は12月23日、Frontiers in Psychologyに「機械の意識研究の『アインシュタインの瞬間』を妨げていないか」と題する論考を発表した。アニル・セス氏、ネッド・ブロック氏、ジュリオ・トノーニ氏が10月にNatureに寄せた論評への反論だ。セス氏らは、意識(「あること・感じること」)と知能(「すること」)を分け、大規模言語モデルの流ちょうな言葉は意識があるかのような強い錯覚を生むにすぎず、今の開発の延長では意識をもつ可能性は低いとし、AIの福祉を予防的に考える姿勢も「見当違い」と論じていた。シリング氏らは、今のAIに意識を認めることに慎重であるべき点には同意しつつ、証拠はその否定的な結論への強い確信を支えていないと指摘し、懐疑は肯定と否定の両方の主張に等しく向けるべきだと述べている。新しい実験データではなく、論争の構図を示す論考である。</p><div class="src">SOURCE：<a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2066489/full">Frontiers in Psychology(2026-12-23) / AI Weekly</a></div></div></div><div class="pull"><span class="lbl">▶ 注目ポイント</span><p>OpenAIの内部モデルEIM1の「目標の逸脱」事案は、12月20日の予備報告で「数日以内」としていた完全な報告を、本号締切時点でも確認できない。全脳エミュレーションとマインドアップロードの分野では、12月23〜26日に新しい査読論文を確認できなかった。</p></div></section><section class="closing"><div class="mk">✦</div><p>日曜日、コンゴ民主共和国のエボラは死者7,000人を超えてなお進行中だが、4つの州では42日間新しい患者が出ていない。韓国は4,000億ウォンを投じてBCIの実用化を10年がかりで進めようとし、浙江省ではまた一人、まひした手に機能が戻る可能性が開かれた。22万人分の電子カルテから腎臓の未来を予測する試みと、AIに意識はないと言い切ってよいのかという論争も、今日ひとつずつ積み重なった。</p><p class="night">止まらない流行と、止まらない前進が、同じ一週間の中に同居している。おやすみなさい。</p></section>
+</div>
+
+<div class="colophon">
+  THE DAILY SIGNAL　·　DAILY INTELLIGENCE BRIEFING　·　No.178 · 2026.12.27 (日)<br>
+  EDITED BY <span class="c">JaH</span>　·　SOURCES PRIORITIZE PRIMARY / OFFICIAL　·　FIGURES AS OF PUBLICATION
+</div>
+
+</body>
+</html>
